@@ -1,0 +1,86 @@
+═══════════════════════════════════════════════════
+ GOOGLE SITES - 2 DAKİKA, HİÇ KARMAŞIK DEĞİL!
+═══════════════════════════════════════════════════
+
+ADIM 1: Sites'a Git (10 saniye)
+  → Tarayıcıda yaz: sites.google.com
+  → Google hesabınla giriş yap
+
+ADIM 2: Yeni Site Oluştur (20 saniye)
+  → Sağ altta mor '+' butonuna BAS
+  → "Blank" (Boş) şablonu SEÇ
+  → Üst başlık: "MathVenture Privacy Policy" yaz
+
+ADIM 3: HTML Ekle (1 dakika)
+  → Sol menüden "Insert" → "Embed" TIKLA
+  → "Embed code" SEÇ
+  → Aşağıdaki TAMAMINI kopyala yapıştır:
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathVenture - Gizlilik Politikası</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 20px; color: #333; }
+        h1 { color: #2196F3; border-bottom: 3px solid #2196F3; padding-bottom: 10px; }
+        h2 { color: #FF9800; margin-top: 30px; }
+        .highlight { background-color: #FFF9C4; padding: 15px; border-left: 4px solid #FFC107; margin: 20px 0; }
+        .contact { background-color: #E3F2FD; padding: 15px; border-radius: 5px; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <h1>🎮 MathVenture - Gizlilik Politikası</h1>
+    
+    <div class="highlight">
+        <strong>Önemli:</strong> MathVenture uygulaması <u>hiçbir kişisel veri toplamaz</u>, saklamaz veya üçüncü taraflarla paylaşmaz.
+    </div>
+
+    <h2>📱 Uygulama Hakkında</h2>
+    <p>MathVenture, 6-10 yaş arası çocuklar için tasarlanmış eğitici bir matematik oyunudur.</p>
+
+    <h2>🔒 Veri Toplama</h2>
+    <ul>
+        <li>✅ Kişisel bilgi toplanmaz</li>
+        <li>✅ Konum verisi kullanılmaz</li>
+        <li>✅ Fotoğraf/medya erişimi yoktur</li>
+        <li>✅ İnternet bağlantısı gerekmez (çevrimdışı oynanır)</li>
+    </ul>
+
+    <h2>👤 Kullanıcı Verileri</h2>
+    <p>Oyun içi ilerleme verileri (puan, seviye) yalnızca cihazınızda yerel olarak saklanır ve hiçbir sunucuya gönderilmez.</p>
+
+    <h2>👨‍👩‍👧 Çocukların Gizliliği</h2>
+    <p>Uygulamamız COPPA (Children's Online Privacy Protection Act) ve GDPR-K (KVKK) gerekliliklerine tam uyumludur.</p>
+
+    <h2>🔄 Değişiklikler</h2>
+    <p>Gizlilik politikasında değişiklik olması durumunda bu sayfa güncellenecektir.</p>
+
+    <div class="contact">
+        <h2>📧 İletişim</h2>
+        <p>Sorularınız için: mathventure.game@gmail.com</p>
+    </div>
+
+    <p style="text-align: center; margin-top: 40px; color: #999; font-size: 0.9em;">
+        Son güncelleme: 2026-05-17
+    </p>
+</body>
+</html>
+
+  → "Next" butonuna BAS
+  → Sayfaya sığdır, "Insert" BAS
+
+ADIM 4: Yayınla (30 saniye)
+  → Sağ üstte "Publish" (Yayınla) butonuna BAS
+  → "Web address" altındaki linki GÖR
+  → Örnek: https://sites.google.com/view/mathventure-privacy
+  → "Publish" BAS
+
+ADIM 5: URL'i Al
+  → Çıkan URL'i KOPYALA
+  → BURAYA YAPIŞTIR!
+
+═══════════════════════════════════════════════════
+TOPLAM SÜRE: 2 DAKİKA
+═══════════════════════════════════════════════════

@@ -1,0 +1,2 @@
+-keep class com.mathventure.game.** { *; }
+-keepclassmembers class com.mathventure.game.** { *; }

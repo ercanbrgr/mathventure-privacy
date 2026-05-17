@@ -1,0 +1,26 @@
+// App.tsx'E EKLENECEK SATIR
+// Dashboard linkinden sonra ekleyin:
+
+import RecipeManager from './components/RecipeManager';
+
+// Route ekleyin (diğer case'lerden sonra):
+
+case 'recipes':
+  return <RecipeManager />;
+
+// Sidebar menüye ekleyin:
+
+<button
+  onClick={() => setCurrentView('recipes')}
+  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
+    currentView === 'recipes'
+      ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg'
+      : 'text-gray-700 hover:bg-gray-100'
+  }`}
+>
+  <ChefHat className="w-5 h-5" />
+  <span className="font-semibold">Reçeteler</span>
+</button>
+
+// IMPORT listesine ekleyin (üstte):
+import { ..., ChefHat } from 'lucide-react';

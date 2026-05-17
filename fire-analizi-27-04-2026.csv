@@ -1,0 +1,35 @@
+Ürün,Satış Adedi,Stok Sarf,Fire/Fark,Fire %,Durum
+SMASH BURGER (Tekli),11,72,-61,554%,❌ KRİTİK
+JOKER BURGER (Tekli),3,23,-20,667%,❌ KRİTİK
+SUPER BURGER,16,16,0,0%,✅ NORMAL
+TASTY BURGER,3,3,0,0%,✅ NORMAL
+CHICKEN BURGER,12,8,4,33%,⚠️ DİKKAT
+Patates Porsiyon,~45,79,-34,76%,❌ KRİTİK
+EKMEK (80gr),86,62,24,39%,❌ KRİTİK - REÇETE HATASI
+Soğan Halkası,3,4,-1,33%,⚠️ DİKKAT
+Nugget,3,3,0,0%,✅ NORMAL
+Stick Peynir,0,2,-2,100%,❌ KRİTİK
+Kutu İçecek,0,71,-71,100%,❌ KRİTİK
+Su,3,18,-15,500%,❌ KRİTİK
+
+TOPLAM KAYIP ANALİZİ
+Kategori,Sorun
+Et Fire,%554 - %667 oranında kayıp
+Patates Fire,%76 kayıp - reçete veya porsiyon hatası
+İçecek Fire,Satış kaydedilmemiş veya stok yanlış
+Stick Peynir,Satış yok ama sarf var
+Karamelize Soğan,1kg sarf - kontrol edilmeli
+
+OLASI NEDENLER
+1,Reçete gramajları hatalı (çok yüksek hesaplama)
+2,Açılış stoku yanlış girilmiş
+3,Satış raporu eksik (özellikle içecekler)
+4,Fire/israf gerçekten yüksek
+5,Menü içecekleri ayrı kaydedilmiyor
+
+ÖNERİLER
+1,Her ürün için reçete doğrulaması yap
+2,Açılış/kapanış sayımı kontrol et
+3,İçecek satışlarını menülerden ayır
+4,Günlük fire limiti belirle (%15 max)
+5,Satış-stok otomatik entegrasyon kur

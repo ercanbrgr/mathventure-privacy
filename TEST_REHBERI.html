@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Macera - Test Rehberi</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .status {
+            text-align: center;
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 1.2em;
+        }
+        .step {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-right: 15px;
+        }
+        .step-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .step-content {
+            color: #666;
+            line-height: 1.6;
+            margin-left: 55px;
+        }
+        .code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        .checklist li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .checklist li:before {
+            content: "☐ ";
+            color: #667eea;
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+        .alternative {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .timing {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin: 10px 0;
+        }
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Math Macera Test Rehberi</h1>
+        
+        <div class="status">
+            ✅ Android Studio Kurulu: C:\Program Files\Android\Android Studio
+        </div>
+
+        <div class="success">
+            <strong>🎉 Oyun tamamen hazır!</strong><br>
+            Şimdi sadece 5 adımda test edebilirsiniz.
+        </div>
+
+        <!-- ADIM 1 -->
+        <div class="step">
+            <div style="display: flex; align-items: center;">
+                <span class="step-number">1</span>
+                <div>
+                    <div class="step-title">Android Studio'yu Aç</div>
+                </div>
+            </div>
+            <div class="step-content">
+                <p><strong>Windows Başlat Menüsünden:</strong></p>
+                <div class="code">
+                1. Windows tuşuna bas<br>
+                2. "Android Studio" yaz<br>
+                3. Enter'a bas
+                </div>
+                <p class="timing">⏱️ Açılış süresi: ~30 saniye</p>
+            </div>
+        </div>
+
+        <!-- ADIM 2 -->
+        <div class="step">
+            <div style="display: flex; align-items: center;">
+                <span class="step-number">2</span>
+                <div>
+                    <div class="step-title">Projeyi Aç</div>
+                </div>
+            </div>
+            <div class="step-content">
+                <p><strong>Android Studio'da:</strong></p>
+                <div class="code">
+                1. "Open" butonuna tıkla (veya File > Open)<br>
+                2. Şu klasörü seç:<br>
+                   C:\Users\yapic\OneDrive\Belgeler\verdent-projects\.worktrees\OYUN5555<br>
+                3. "OK" butonuna tıkla
+                </div>
+                <div class="warning">
+                    <strong>⏳ Gradle Sync başlayacak!</strong><br>
+                    Alt kısımda "Gradle Sync" mesajı görünecek.<br>
+                    İlk kez: 2-3 dakika bekleyin.
+                </div>
+            </div>
+        </div>
+
+        <!-- ADIM 3 -->
+        <div class="step">
+            <div style="display: flex; align-items: center;">
+                <span class="step-number">3</span>
+                <div>
+                    <div class="step-title">Emulator Oluştur (İlk Kez)</div>
+                </div>
+            </div>
+            <div class="step-content">
+                <p><strong>Emulator yoksa:</strong></p>
+                <div class="code">
+                1. Tools > Device Manager<br>
+                2. "Create Device" butonuna tıkla<br>
+                3. "Pixel 5" seç > Next<br>
+                4. "API 33 (Android 13.0)" seç > Next<br>
+                5. Finish
+                </div>
+                <p class="timing">⏱️ İlk emulator oluşturma: ~5-10 dakika</p>
+                
+                <div class="alternative">
+                    <strong>💡 Daha Hızlı: Gerçek Telefon Kullan!</strong><br>
+                    • Ayarlar > Telefon Hakkında > Yapı Numarası'na 7 kez tıkla<br>
+                    • Geliştirici Seçenekleri > USB Hata Ayıklama AÇ<br>
+                    • USB kabloyla bilgisayara bağla
+                </div>
+            </div>
+        </div>
+
+        <!-- ADIM 4 -->
+        <div class="step">
+            <div style="display: flex; align-items: center;">
+                <span class="step-number">4</span>
+                <div>
+                    <div class="step-title">Projeyi Temizle ve Build Et</div>
+                </div>
+            </div>
+            <div class="step-content">
+                <div class="code">
+                1. Build > Clean Project (bekle ~30 saniye)<br>
+                2. Build > Rebuild Project (bekle ~1-2 dakika)
+                </div>
+                <div class="success">
+                    ✅ Alt kısımda "Build Successful" mesajı görünmeli
+                </div>
+            </div>
+        </div>
+
+        <!-- ADIM 5 -->
+        <div class="step">
+            <div style="display: flex; align-items: center;">
+                <span class="step-number">5</span>
+                <div>
+                    <div class="step-title">🎮 OYUNU ÇALIŞTIR!</div>
+                </div>
+            </div>
+            <div class="step-content">
+                <div class="code">
+                1. Üstten cihaz seç: [Pixel_5_API_33 ▼]<br>
+                2. Yeşil Play (▶) butonuna tıkla<br>
+                   (veya Shift + F10)
+                </div>
+                <p class="timing">⏱️ İlk çalıştırma: ~2-3 dakika (emulator + app yükleme)</p>
+                <div class="success">
+                    <strong>🎉 Oyun başladı!</strong><br>
+                    Splash ekranı > Ana menü göreceksiniz.
+                </div>
+            </div>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Toplam Süre (İlk Test):</strong><br>
+            • Android Studio açılış: ~30 saniye<br>
+            • Proje yükleme: ~2-3 dakika<br>
+            • Emulator oluşturma: ~5-10 dakika (sadece ilk kez)<br>
+            • Build: ~1-2 dakika<br>
+            • App yükleme: ~30 saniye<br>
+            <strong>TOPLAM: ~10-15 dakika (ilk kez)</strong><br>
+            <strong>Sonraki testler: ~2 dakika</strong>
+        </div>
+
+        <h2 style="color: #667eea; margin-top: 40px;">✅ Test Kontrol Listesi</h2>
+        <ul class="checklist">
+            <li>Splash ekranı gösteriliyor</li>
+            <li>Ana menüde müzik çalıyor</li>
+            <li>Butonlara tıklayınca ses geliyor</li>
+            <li>Harita 12 seviye gösteriyor</li>
+            <li>Soru ekranı çalışıyor</li>
+            <li>Doğru/yanlış sesler çalıyor</li>
+            <li>Yıldız ve altın kazanılıyor</li>
+            <li>Avatar değiştiriliyor</li>
+            <li>Başarımlar listeleniyor</li>
+            <li>Ebeveyn paneli (PIN: 1234) çalışıyor</li>
+        </ul>
+
+        <h2 style="color: #667eea; margin-top: 40px;">🐛 Sorun Yaşarsanız</h2>
+        <div class="alternative">
+            <strong>"Gradle sync failed":</strong><br>
+            → File > Invalidate Caches > Invalidate and Restart<br><br>
+            
+            <strong>"SDK not found":</strong><br>
+            → Tools > SDK Manager > Android 13.0 (API 33) yükle<br><br>
+            
+            <strong>Emulator açılmıyor:</strong><br>
+            → BIOS'ta Virtualization açın veya gerçek cihaz kullanın<br><br>
+            
+            <strong>Sesler çalmıyor:</strong><br>
+            → Normal, emulator ses desteği sınırlı. Gerçek cihazda test edin.
+        </div>
+
+        <div class="footer">
+            <p><strong>📖 Detaylı rehber:</strong> NASIL_TEST_EDILIR.md</p>
+            <p><strong>🎮 Proje klasörü:</strong><br>C:\Users\yapic\OneDrive\Belgeler\verdent-projects\.worktrees\OYUN5555</p>
+            <p style="margin-top: 20px; color: #667eea; font-size: 1.2em;">
+                <strong>İyi Oyunlar! 🚀🎉</strong>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

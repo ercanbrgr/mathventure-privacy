@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Macera - Ses İndirme Aracı</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        .sound-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        .sound-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .sound-info {
+            flex: 1;
+        }
+        .sound-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        .sound-desc {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .download-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .download-btn:hover {
+            background: #5568d3;
+            transform: scale(1.05);
+        }
+        .download-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .status {
+            margin-left: 10px;
+            font-size: 1.2em;
+        }
+        .instructions {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        .instructions ol {
+            margin-left: 20px;
+            color: #856404;
+        }
+        .instructions li {
+            margin: 8px 0;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .category {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin: 20px 0 10px 0;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 Math Macera</h1>
+        <div class="subtitle">Ses Dosyaları İndirme Aracı</div>
+        
+        <div class="instructions">
+            <h3>📋 Kullanım Talimatları:</h3>
+            <ol>
+                <li>Aşağıdaki butonlara tıklayarak ses dosyalarını indirin</li>
+                <li>İndirilen dosyaları <code>app/src/main/res/raw/</code> klasörüne kopyalayın</li>
+                <li>Dosya isimlerini değiştirmeyin!</li>
+                <li>Android Studio'da Clean Project ve Rebuild Project yapın</li>
+                <li>Oyunu çalıştırın ve test edin!</li>
+            </ol>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress" style="width: 0%;">0/8</div>
+        </div>
+
+        <div class="category">🎮 Ses Efektleri</div>
+
+        <div class="sound-item">
+            <div class="sound-info">
+                <div class="sound-name">🖱️ sound_click.mp3</div>
+                <div class="sound-desc">Buton tıklama sesi</div>
+            </div>
+            <a href="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" 
+               class="download-btn" 
+               download="sound_click.mp3"
+               onclick="markDownloaded(this)">
+                İndir
+            </a>
+            <span class="status" id="status-0"></span>
+        </div>
+
+        <div class="sound-item">
+            <div class="sound-info">
+                <div class="sound-name">✅ sound_correct.mp3</div>
+                <div class="sound-desc">Doğru cevap sesi</div>
+            </div>
+            <a href="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3" 
+               class="download-btn" 
+               download="sound_correct.mp3"
+               onclick="markDownloaded(this)">
+                İndir
+            </a>
+            <span class="status" id="status-1"></span>
+        </div>
+
+        <div class="sound-item">
+            <div class="sound-info">
+                <div class="sound-name">❌ sound_wrong.mp3</div>
+                <div class="sound-desc">Yanlış cevap sesi</div>
+            </div>
+            <a href="https://assets.mixkit.co/active_storage/sfx/1473/1473-preview.mp3" 
+               class="download-btn" 
+               download="sound_wrong.mp3"
+               onclick="markDownloaded(this)">
+                İndir
+            </a>
+            <span class="status" id="status-2"></span>
+        </div>
+
+        <div class="sound-item">
+            <div class="sound-info">
+                <div class="sound-name">⭐ sound_star.mp3</div>
+                <div class="sound-desc">Yıldız kazanma sesi</div>
+            </div>
+            <a href="https://assets.mixkit.co/active_storage/sfx/1443/1443-preview.mp3" 
+               class="download-btn" 
+               download="sound_star.mp3"
+               onclick="markDownloaded(this)">
+                İndir
+            </a>
+            <span class="status" id="status-3"></span>
+        </div>
+
+        <div class="sound-item">
+            <div class="sound-info">
+                <div class="sound-name">💰 sound_coin.mp3</div>
+                <div class="sound-desc">Altın kazanma sesi</div>
+            </div>
+            <a href="https://assets.mixkit.co/active_storage/sfx/1998/1998-preview.mp3" 
+               class="download-btn" 
+               download="sound_coin.mp3"
+               onclick="markDownloaded(this)">
+                İndir
+            </a>
+            <span class="status" id="status-4"></span>
+        </div>
+
+        <div class="sound-item">
+            <div class="sound-info">
+                <div class="sound-name">🏆 sound_achievement.mp3</div>
+                <div class="sound-desc">Başarı kilidi açma sesi</div>
+            </div>
+            <a href="https://assets.mixkit.co/active_storage/sfx/1455/1455-preview.mp3" 
+               class="download-btn" 
+               download="sound_achievement.mp3"
+               onclick="markDownloaded(this)">
+                İndir
+            </a>
+            <span class="status" id="status-5"></span>
+        </div>
+
+        <div class="category">🎵 Arka Plan Müzikleri</div>
+
+        <div class="sound-item">
+            <div class="sound-info">
+                <div class="sound-name">🎹 bg_music_menu.mp3</div>
+                <div class="sound-desc">Ana menü müziği (loop)</div>
+            </div>
+            <a href="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3" 
+               class="download-btn" 
+               download="bg_music_menu.mp3"
+               onclick="markDownloaded(this)">
+                İndir
+            </a>
+            <span class="status" id="status-6"></span>
+        </div>
+
+        <div class="sound-item">
+            <div class="sound-info">
+                <div class="sound-name">🎸 bg_music_game.mp3</div>
+                <div class="sound-desc">Oyun içi müzik (loop)</div>
+            </div>
+            <a href="https://assets.mixkit.co/active_storage/sfx/2001/2001-preview.mp3" 
+               class="download-btn" 
+               download="bg_music_game.mp3"
+               onclick="markDownloaded(this)">
+                İndir
+            </a>
+            <span class="status" id="status-7"></span>
+        </div>
+
+        <div class="footer">
+            <p><strong>Not:</strong> Preview/kısa versiyonlar indiriliyor.</p>
+            <p>Daha iyi kalite için: <a href="https://mixkit.co/free-sound-effects/" target="_blank">Mixkit</a></p>
+            <p style="margin-top: 10px;">Ses kaynağı: Mixkit - Ücretsiz ve telif hakkı olmayan sesler</p>
+        </div>
+    </div>
+
+    <script>
+        let downloaded = 0;
+        const total = 8;
+
+        function markDownloaded(button) {
+            const statusId = button.parentElement.querySelector('.status').id;
+            const statusElement = document.getElementById(statusId);
+            
+            setTimeout(() => {
+                statusElement.textContent = '✓';
+                statusElement.style.color = '#4CAF50';
+                button.style.background = '#4CAF50';
+                button.textContent = 'İndirildi';
+                button.onclick = null;
+                
+                downloaded++;
+                updateProgress();
+                
+                if (downloaded === total) {
+                    setTimeout(() => {
+                        alert('🎉 Tebrikler! Tüm ses dosyaları indirildi!\n\nŞimdi:\n1. Dosyaları app/src/main/res/raw/ klasörüne kopyalayın\n2. Android Studio\'da Clean Project yapın\n3. Rebuild Project yapın\n4. Oyunu çalıştırın!');
+                    }, 500);
+                }
+            }, 1000);
+        }
+
+        function updateProgress() {
+            const percentage = (downloaded / total) * 100;
+            document.getElementById('progress').style.width = percentage + '%';
+            document.getElementById('progress').textContent = downloaded + '/' + total;
+        }
+
+        // Load saved progress
+        window.onload = function() {
+            const saved = localStorage.getItem('soundDownloads');
+            if (saved) {
+                downloaded = parseInt(saved);
+                updateProgress();
+            }
+        };
+
+        // Save progress
+        window.onbeforeunload = function() {
+            localStorage.setItem('soundDownloads', downloaded);
+        };
+    </script>
+</body>
+</html>
